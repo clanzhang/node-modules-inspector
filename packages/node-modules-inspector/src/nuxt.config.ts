@@ -19,19 +19,12 @@ export default defineNuxtConfig({
   ssr: false,
   spaLoadingTemplate: false,
 
-  // Nuxt 5's default flips `vue.optionsApi` to false (tied to
-  // `future.compatibilityVersion`), which breaks floating-vue's Options-API
-  // components (VMenu/Popper) and Nuxt's own NuxtLink/RouterLink shim.
-  vue: {
-    optionsApi: true,
-  },
-
   modules: [
     '@vueuse/nuxt',
     '@unocss/nuxt',
     '@nuxt/eslint',
     'nuxt-eslint-auto-explicit-import',
-    ...isWeb ? ['./app/modules/webcontainer'] : [],
+    './app/modules/webcontainer',
   ],
 
   alias: {
@@ -171,7 +164,7 @@ export default defineNuxtConfig({
         'd3-hierarchy',
         'd3-shape',
         'modern-screenshot',
-        'floating-vue',
+        'vue-afloat',
         '@antfu/utils',
         'verkit',
         'devframe/client',
