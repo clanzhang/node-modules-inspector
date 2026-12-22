@@ -5,18 +5,18 @@ import type {
   MaintainerActionItem,
 } from './maintainers'
 
-interface ReportConsumerDto {
+export interface ReportConsumerDto {
   spec: string
   name: string
   version: string
   depth: number
 }
 
-type MaintainerActionItemDto
+export type MaintainerActionItemDto
   = | MaintainerActionDepUpgradeDto
     | MaintainerActionPublintDto
 
-interface MaintainerActionDepUpgradeDto {
+export interface MaintainerActionDepUpgradeDto {
   kind: 'dep-upgrade'
   depName: string
   depType: 'peer' | 'prod'
@@ -45,7 +45,7 @@ export interface MaintainersGroupDto {
   latestReleasedAt: number
 }
 
-function toMaintainerItemDto(item: MaintainerActionItem): MaintainerActionItemDto {
+export function toMaintainerItemDto(item: MaintainerActionItem): MaintainerActionItemDto {
   if (item.kind === 'publint') {
     return {
       kind: 'publint',

@@ -13,7 +13,7 @@ interface BaseAction {
   key: string
 }
 
-interface DepUpgradeAction extends BaseAction {
+export interface DepUpgradeAction extends BaseAction {
   kind: 'dep-upgrade'
   depName: string
   depType: 'peer' | 'prod'
@@ -31,7 +31,7 @@ interface DepUpgradeAction extends BaseAction {
   migrationRatio: number
 }
 
-interface PublintAction extends BaseAction {
+export interface PublintAction extends BaseAction {
   kind: 'publint'
   messages: PublintMessage[]
   counts: { error: number, warning: number, suggestion: number }
@@ -39,7 +39,7 @@ interface PublintAction extends BaseAction {
 
 export type MaintainerActionItem = DepUpgradeAction | PublintAction
 
-type MaintainerActionSortMode = 'depth' | 'migration' | 'latest'
+export type MaintainerActionSortMode = 'depth' | 'migration' | 'latest'
 
 export interface MaintainerActionGroup {
   consumer: PackageNode
@@ -50,7 +50,7 @@ export interface MaintainerActionGroup {
   latestReleasedAt: number
 }
 
-interface MaintainerActionAuthorEntry {
+export interface MaintainerActionAuthorEntry {
   author: ParsedAuthor
   count: number
 }

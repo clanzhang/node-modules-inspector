@@ -14,7 +14,8 @@ import { formatDuplicates } from './format-duplicates'
 import { formatMaintainers } from './format-maintainers'
 import { formatSizes } from './format-sizes'
 
-type ReportType = 'maintainers' | 'duplicates' | 'sizes'
+export type ReportType = 'maintainers' | 'duplicates' | 'sizes'
+
 export interface RunReportOptions {
   type: ReportType
   root: string

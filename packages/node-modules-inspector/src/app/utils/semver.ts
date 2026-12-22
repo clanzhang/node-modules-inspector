@@ -4,7 +4,7 @@ import { compareSemver } from '#shared/semver'
 
 export { compareSemver }
 
-interface ParsedSemver {
+export interface ParsedSemver {
   valid: boolean
   raw: string
   highest?: string
