@@ -54,6 +54,13 @@ export interface PackageNodeBase extends PackageNodeRaw {
   dependents: Set<string>
   /** The lowest depth of this package */
   depth: number
+  /**
+   * True when this package is unreachable from any workspace root via
+   * `dependencies` edges (peer-only edges don't count). Its `depth` is
+   * reset to `1`, as if it were a direct child of the workspace, so it
+   * still surfaces in depth-based views instead of vanishing.
+   */
+  orphaned?: boolean
   /** The shallowest dependent of this package */
   shallowestDependent: Set<string> | undefined
   /** All nested dependencies of this package */
@@ -90,7 +97,15 @@ export type AuditLevelString = 'low' | 'moderate' | 'high' | 'critical'
 export interface NpmMeta {
   publishedAt: number
   deprecated?: string
-  provenance?: 'trustedPublisher' | boolean
+  provenance?: boolean
+  trustedPublisher?: boolean
+  staged?: boolean
+  /**
+   * Count (0-3) of supply-chain signals this package carries (provenance,
+   * trusted publisher, staged publish). Computed server-side and attached
+   * on top of the raw signals, never persisted to the npm meta cache.
+   */
+  supplyChainScore?: number
   vulnerability?: {
     level: AuditLevelString
     title: string
